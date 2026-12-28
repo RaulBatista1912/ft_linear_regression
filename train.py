@@ -34,8 +34,10 @@ def train(xs, prices):
     learning_rate = 0.5
     for _ in range(1000):
         grad0, grad1 = compute_gradients(xs, prices, theta0, theta1)
-        theta0 = theta0 - learning_rate * grad0
-        theta1 = theta1 - learning_rate * grad1
+        tmp0 = learning_rate * grad0
+        tmp1 = learning_rate * grad1
+        theta0 = theta0 - tmp0
+        theta1 = theta1 - tmp1
     return theta0, theta1
 
 def save_thetas(file, theta0, theta1):
